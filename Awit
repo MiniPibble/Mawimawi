@@ -1,0 +1,223 @@
+local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
+local CoreGui = game:GetService("CoreGui")
+local Players = game:GetService("Players")
+
+-- Cleanup
+if CoreGui:FindFirstChild("OkarunElite") then CoreGui.OkarunElite:Destroy() end
+
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "OkarunElite"
+ScreenGui.Parent = CoreGui
+ScreenGui.DisplayOrder = 999999999
+
+-- NOTIFICATION
+local function Notify(text)
+    local nf = Instance.new("Frame")
+    nf.Size = UDim2.new(0, 240, 0, 45)
+    nf.Position = UDim2.new(0.5, -120, -0.1, 0)
+    nf.BackgroundColor3 = Color3.fromRGB(10, 10, 10)
+    nf.Parent = ScreenGui
+    Instance.new("UICorner", nf).CornerRadius = UDim.new(0, 10)
+    local s = Instance.new("UIStroke", nf)
+    s.Color = Color3.fromRGB(255, 255, 255)
+    s.Transparency = 0.8
+
+    local nt = Instance.new("TextLabel")
+    nt.Size = UDim2.new(1, 0, 1, 0)
+    nt.BackgroundTransparency = 1
+    nt.Font = Enum.Font.GothamBold
+    nt.Text = text
+    nt.TextColor3 = Color3.fromRGB(255, 255, 255)
+    nt.TextSize = 11
+    nt.Parent = nf
+
+    TweenService:Create(nf, TweenInfo.new(0.6, Enum.EasingStyle.Exponential, Enum.EasingDirection.Out), {Position = UDim2.new(0.5, -120, 0.05, 0)}):Play()
+    task.delay(1.5, function()
+        TweenService:Create(nf, TweenInfo.new(0.6, Enum.EasingStyle.Exponential, Enum.EasingDirection.In), {Position = UDim2.new(0.5, -120, -0.1, 0)}):Play()
+        task.delay(0.6, function() nf:Destroy() end)
+    end)
+end
+
+-- MAIN UI
+local Main = Instance.new("Frame")
+Main.Name = "Main"
+Main.Parent = ScreenGui
+Main.BackgroundColor3 = Color3.fromRGB(4, 4, 4)
+Main.Position = UDim2.new(0.5, -135, 0.3, 0)
+Main.Size = UDim2.new(0, 270, 0, 420)
+Main.BorderSizePixel = 0
+Main.ClipsDescendants = true
+Instance.new("UICorner", Main).CornerRadius = UDim.new(0, 16)
+local ms = Instance.new("UIStroke", Main)
+ms.Color = Color3.fromRGB(255, 255, 255)
+ms.Transparency = 0.85
+
+-- HEADER
+local Header = Instance.new("Frame")
+Header.Parent = Main
+Header.Size = UDim2.new(1, 0, 0, 55)
+Header.BackgroundTransparency = 1
+Header.ZIndex = 10
+
+local Title = Instance.new("TextLabel")
+Title.Parent = Header
+Title.Position = UDim2.new(0, 18, 0, 0)
+Title.Size = UDim2.new(0.6, 0, 1, 0)
+Title.BackgroundTransparency = 1
+Title.Font = Enum.Font.GothamBold
+Title.RichText = true
+Title.Text = "OKARUN<font color='#555555'>SCRIPTS</font>"
+Title.TextSize = 18
+Title.TextColor3 = Color3.fromRGB(255, 255, 255)
+Title.TextXAlignment = Enum.TextXAlignment.Left
+
+local HideBtn = Instance.new("TextButton")
+HideBtn.Parent = Header
+HideBtn.BackgroundTransparency = 1
+HideBtn.Position = UDim2.new(1, -45, 0, 0)
+HideBtn.Size = UDim2.new(0, 45, 1, 0)
+HideBtn.Font = Enum.Font.GothamMedium
+HideBtn.Text = "—"
+HideBtn.TextColor3 = Color3.fromRGB(200, 200, 200)
+HideBtn.TextSize = 16
+
+-- INTERFACE CONTENT
+local Content = Instance.new("CanvasGroup")
+Content.Parent = Main
+Content.Position = UDim2.new(0, 0, 0, 55)
+Content.Size = UDim2.new(1, 0, 1, -55)
+Content.BackgroundTransparency = 1
+
+local Scroll = Instance.new("ScrollingFrame")
+Scroll.Parent = Content
+Scroll.Position = UDim2.new(0, 12, 0, 0)
+Scroll.Size = UDim2.new(1, -24, 0, 270)
+Scroll.BackgroundTransparency = 1
+Scroll.CanvasSize = UDim2.new(0, 0, 0, 340)
+Scroll.ScrollBarThickness = 0
+local UIList = Instance.new("UIListLayout", Scroll); UIList.Padding = UDim.new(0, 10)
+
+-- 1. USER TARGET (NOW AT TOP)
+local UserFrame = Instance.new("Frame")
+UserFrame.Parent = Scroll
+UserFrame.BackgroundColor3 = Color3.fromRGB(12, 12, 12)
+UserFrame.Size = UDim2.new(1, 0, 0, 75)
+Instance.new("UICorner", UserFrame).CornerRadius = UDim.new(0, 12)
+local uStroke = Instance.new("UIStroke", UserFrame)
+uStroke.Color = Color3.fromRGB(255, 255, 255)
+uStroke.Transparency = 0.95
+
+local Ava = Instance.new("ImageLabel", UserFrame)
+Ava.Position = UDim2.new(0, 12, 0.5, -26)
+Ava.Size = UDim2.new(0, 52, 0, 52)
+Ava.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+Ava.Image = "rbxassetid://15682245230"
+Instance.new("UICorner", Ava).CornerRadius = UDim.new(1, 0)
+
+local Box = Instance.new("TextBox", UserFrame)
+Box.Position = UDim2.new(0, 75, 0.5, -16)
+Box.Size = UDim2.new(1, -90, 0, 32)
+Box.BackgroundColor3 = Color3.fromRGB(5, 5, 5)
+Box.Font = Enum.Font.Gotham
+Box.PlaceholderText = "Type Username..."
+Box.Text = ""
+Box.TextColor3 = Color3.fromRGB(255, 255, 255)
+Box.TextSize = 11
+Instance.new("UICorner", Box).CornerRadius = UDim.new(0, 8)
+
+-- CONSOLE
+local Console = Instance.new("Frame")
+Console.Parent = Content
+Console.Position = UDim2.new(0, 12, 1, -85)
+Console.Size = UDim2.new(1, -24, 0, 75)
+Console.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+Instance.new("UICorner", Console).CornerRadius = UDim.new(0, 10)
+local ConsoleText = Instance.new("TextLabel")
+ConsoleText.Parent = Console; ConsoleText.Size = UDim2.new(1, -14, 1, -14); ConsoleText.Position = UDim2.new(0, 7, 0, 7); ConsoleText.BackgroundTransparency = 1
+ConsoleText.Font = Enum.Font.Code; ConsoleText.Text = "> INIT_V2_READY\n> LISTENING..."
+ConsoleText.TextColor3 = Color3.fromRGB(0, 255, 180); ConsoleText.TextSize = 9; ConsoleText.TextXAlignment = Enum.TextXAlignment.Left; ConsoleText.TextYAlignment = Enum.TextYAlignment.Top
+
+local function logCmd(msg)
+    local lines = string.split(ConsoleText.Text, "\n")
+    if #lines >= 5 then table.remove(lines, 1) end
+    table.insert(lines, "> CMD::" .. msg:upper() .. " // " .. math.random(100, 999))
+    ConsoleText.Text = table.concat(lines, "\n")
+end
+
+-- BEAUTIFUL TOGGLE CREATOR
+local function AddToggle(name, emoji)
+    local Row = Instance.new("Frame")
+    Row.Parent = Scroll; Row.BackgroundColor3 = Color3.fromRGB(10, 10, 10); Row.Size = UDim2.new(1, 0, 0, 48)
+    Instance.new("UICorner", Row).CornerRadius = UDim.new(0, 12)
+    
+    local Label = Instance.new("TextLabel")
+    Label.Parent = Row; Label.BackgroundTransparency = 1; Label.Position = UDim2.new(0, 15, 0, 0); Label.Size = UDim2.new(1, -60, 1, 0)
+    Label.Font = Enum.Font.GothamMedium; Label.RichText = true
+    Label.Text = "<font size='16'>" .. emoji .. "</font>   " .. name
+    Label.TextColor3 = Color3.fromRGB(160, 160, 160)
+    Label.TextSize = 12; Label.TextXAlignment = Enum.TextXAlignment.Left
+
+    local Switch = Instance.new("TextButton")
+    Switch.Parent = Row; Switch.Position = UDim2.new(1, -45, 0.5, -11); Switch.Size = UDim2.new(0, 36, 0, 22); Switch.BackgroundColor3 = Color3.fromRGB(20, 20, 20); Switch.Text = ""
+    Instance.new("UICorner", Switch).CornerRadius = UDim.new(1, 0)
+
+    local Dot = Instance.new("Frame")
+    Dot.Parent = Switch; Dot.Position = UDim2.new(0, 3, 0.5, -8); Dot.Size = UDim2.new(0, 16, 0, 16); Dot.BackgroundColor3 = Color3.fromRGB(60, 60, 60); Instance.new("UICorner", Dot).CornerRadius = UDim.new(1, 0)
+
+    local active = false
+    Switch.MouseButton1Click:Connect(function()
+        active = not active
+        local tInfo = TweenInfo.new(0.5, Enum.EasingStyle.Exponential, Enum.EasingDirection.Out)
+        TweenService:Create(Dot, tInfo, {Position = active and UDim2.new(0, 16, 0.5, -8) or UDim2.new(0, 3, 0.5, -8)}):Play()
+        TweenService:Create(Dot, tInfo, {BackgroundColor3 = active and Color3.fromRGB(255, 255, 255) or Color3.fromRGB(60, 60, 60)}):Play()
+        TweenService:Create(Switch, tInfo, {BackgroundColor3 = active and Color3.fromRGB(40, 40, 40) or Color3.fromRGB(20, 20, 20)}):Play()
+        TweenService:Create(Label, tInfo, {TextColor3 = active and Color3.fromRGB(255, 255, 255) or Color3.fromRGB(160, 160, 160)}):Play()
+        logCmd(name)
+        if active then Notify(name:upper() .. " ACTIVATED") end
+    end)
+end
+
+-- POPULATE
+AddToggle("Freeze Trade", "❄️")
+AddToggle("Auto Accept", "✅")
+AddToggle("Auto Put High Tier", "🤩")
+
+-- AVATAR UPDATER
+Box.FocusLost:Connect(function()
+    local name = Box.Text
+    local success, userId = pcall(function() return Players:GetUserIdFromNameAsync(name) end)
+    if success then
+        local img = Players:GetUserThumbnailAsync(userId, Enum.ThumbnailType.HeadShot, Enum.ThumbnailSize.Size150x150)
+        Ava.Image = img
+        logCmd("target_linked: " .. name)
+        Notify("USER DETECTED")
+    else
+        logCmd("error_invalid_user")
+    end
+end)
+
+-- MINIMIZE SYSTEM
+local min = false
+HideBtn.MouseButton1Click:Connect(function()
+    min = not min
+    local tInfo = TweenInfo.new(0.6, Enum.EasingStyle.Exponential, Enum.EasingDirection.Out)
+    TweenService:Create(Main, tInfo, {Size = min and UDim2.new(0, 270, 0, 55) or UDim2.new(0, 270, 0, 420)}):Play()
+    TweenService:Create(Content, TweenInfo.new(0.3), {GroupTransparency = min and 1 or 0}):Play()
+    HideBtn.Text = min and "+" or "—"
+end)
+
+-- UNIVERSAL DRAG
+local d, sP, dS
+Header.InputBegan:Connect(function(i)
+    if i.UserInputType == Enum.UserInputType.MouseButton1 or i.UserInputType == Enum.UserInputType.Touch then
+        d = true; dS = i.Position; sP = Main.Position
+        i.Changed:Connect(function() if i.UserInputState == Enum.UserInputState.End then d = false end end)
+    end
+end)
+UserInputService.InputChanged:Connect(function(i)
+    if d and (i.UserInputType == Enum.UserInputType.MouseMovement or i.UserInputType == Enum.UserInputType.Touch) then
+        local delta = i.Position - dS
+        Main.Position = UDim2.new(sP.X.Scale, sP.X.Offset + delta.X, sP.Y.Scale, sP.Y.Offset + delta.Y)
+    end
+end)
